@@ -2,7 +2,9 @@
 
 A port of Lemmings video game to Windows NT so it can run on RISC.
 
-![NT MIPS](screenshot.png)
+| Menu | Fun 7 | Fun 22 |
+|---|---|---|
+| ![Menu on NT 3.1 MIPS](screenshot-menu.png) | ![Fun 7 on NT 3.1 MIPS](screenshot-level.png) | ![Fun 22 on NT 3.1 MIPS](screenshot-beast.png) |
 
 ## Status
 
