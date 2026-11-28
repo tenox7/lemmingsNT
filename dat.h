@@ -21,9 +21,9 @@ typedef struct {
     int numParts;
 } DatFile;
 
-int datOpen(DatFile *dat, const char *path);
-int datClose(DatFile *dat);
+BYTE *resLoad(int resId, DWORD *outSize);
+int datOpen(DatFile *dat, int resId);
 int datDecompress(DatFile *dat, int partIndex, BYTE *out, int outSize);
-BYTE *resLoad(const char *path, DWORD *outSize);
+int datLoadPart(int resId, int partIndex, BYTE *out, int outSize);
 
 #endif /* DAT_H_INCLUDED */

@@ -1,0 +1,10 @@
+data/
+priorart/
+*.exe
+*.obj
+*.res
+*.RES
+*.rbj
+*.ini
+*.log
+CLAUDE.md

@@ -1,0 +1,39 @@
+# Windows NT 3.1 SDK build for x86, MIPS and Alpha: nmake -f makefile.nt31
+
+all: lemmings.exe
+
+lemmings.exe: main.obj game.obj menu.obj render.obj dat.obj level.obj sprite.obj sound.obj lemmings.rbj
+	link32 -subsystem:windows -entry:WinMainCRTStartup -out:lemmings.exe main.obj game.obj menu.obj render.obj dat.obj level.obj sprite.obj sound.obj lemmings.rbj libc.lib kernel32.lib user32.lib gdi32.lib winmm.lib
+
+main.obj: main.c game.h render.h sprite.h sound.h menu.h
+	cl -c -Ox -DWIN32 main.c
+
+game.obj: game.c game.h render.h level.h sprite.h sound.h dat.h resource.h
+	cl -c -Ox -DWIN32 game.c
+
+menu.obj: menu.c menu.h game.h level.h sprite.h render.h sound.h
+	cl -c -Ox -DWIN32 menu.c
+
+render.obj: render.c render.h
+	cl -c -Ox -DWIN32 render.c
+
+dat.obj: dat.c dat.h resource.h
+	cl -c -Ox -DWIN32 dat.c
+
+level.obj: level.c level.h dat.h resource.h
+	cl -c -Ox -DWIN32 level.c
+
+sprite.obj: sprite.c sprite.h dat.h resource.h
+	cl -c -Ox -DWIN32 sprite.c
+
+sound.obj: sound.c sound.h dat.h resource.h
+	cl -c -Ox -DWIN32 sound.c
+
+lemmings.res: lemmings.rc resource.h
+	rc -r lemmings.rc
+
+lemmings.rbj: lemmings.res
+	cvtres -$(CPU) lemmings.res -o lemmings.rbj
+
+clean:
+	del *.obj *.res *.rbj lemmings.exe

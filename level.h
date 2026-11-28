@@ -2,84 +2,103 @@
 #define LEVEL_H_INCLUDED
 
 #include <windows.h>
-#include "game.h"
 
-#define MAX_GROUND_OBJECTS 16
-#define MAX_GROUND_TERRAINS 64
+#define WORLD_W 1584
+#define WORLD_H 160
+
+#define NUM_RATINGS 4
+#define LEVELS_PER_RATING 30
+
+#define MAX_LEVEL_OBJECTS 32
+#define MAX_LEVEL_STEEL 32
+#define MAX_OBJ_META 16
+
+/* object drawing flags */
+#define ODF_ONLYONTERRAIN 1
+#define ODF_UPSIDEDOWN    2
+#define ODF_NOOVERWRITE   4
+
+/* object animation types */
+#define OAT_NONE       0
+#define OAT_TRIGGERED  1
+#define OAT_CONTINUOUS 2
+#define OAT_ONCE       3
+
+/* object trigger effects */
+#define OTE_NONE        0
+#define OTE_EXIT        1
+#define OTE_TRAP        4
+#define OTE_WATER       5
+#define OTE_FIRE        6
+#define OTE_ONEWAYLEFT  7
+#define OTE_ONEWAYRIGHT 8
+
+#define OID_EXIT  0
+#define OID_ENTRY 1
+
+/* skill order in the level file */
+#define SKILL_CLIMBER 0
+#define SKILL_FLOATER 1
+#define SKILL_BOMBER  2
+#define SKILL_BLOCKER 3
+#define SKILL_BUILDER 4
+#define SKILL_BASHER  5
+#define SKILL_MINER   6
+#define SKILL_DIGGER  7
+#define NUM_SKILLS    8
 
 typedef struct {
+    int left;
+    int top;
+    int id;
+    int flags;
+    int fake;
+} LevelObject;
+
+typedef struct {
+    int left;
+    int top;
     int width;
     int height;
-    int imageLoc;
-    int maskLoc;
-} TerrainMeta;
+} LevelSteel;
 
 typedef struct {
-    int flags;
-    int firstFrame;
+    int animType;
+    int startFrame;
     int frameCount;
     int width;
     int height;
-    int frameDataSize;
-    int maskLoc;
-    int imageLoc;
     int triggerLeft;
     int triggerTop;
     int triggerWidth;
     int triggerHeight;
     int triggerEffect;
-    int trapSoundId;
+    int sound;
+    int previewFrame;
+    BYTE *pixels;
 } ObjectMeta;
 
 typedef struct {
-    ObjectMeta objects[MAX_GROUND_OBJECTS];
-    TerrainMeta terrains[MAX_GROUND_TERRAINS];
+    int releaseRate;
+    int lemmingsCount;
+    int rescueCount;
+    int timeLimit;
+    int skills[NUM_SKILLS];
+    int screenPos;
+    int graphicSet;
+    int graphicSetEx;
+    char name[33];
+    LevelObject objects[MAX_LEVEL_OBJECTS];
     int numObjects;
-    int numTerrains;
+    LevelSteel steel[MAX_LEVEL_STEEL];
+    int numSteel;
     RGBQUAD palette[16];
-} GroundData;
+} Level;
 
-typedef struct {
-    int x, y;
-    int id;
-    int isUpsideDown;
-    int noOverwrite;
-    int isErase;
-} LevelTerrain;
+extern BYTE levelWorld[WORLD_W * WORLD_H];
+extern ObjectMeta levelObjMeta[MAX_OBJ_META];
 
-typedef struct {
-    int x, y;
-    int id;
-    int isUpsideDown;
-    int noOverwrite;
-    int onlyOverwrite;
-} LevelObject;
-
-typedef struct {
-    int x, y;
-    int width, height;
-} LevelSteel;
-
-#define MAX_LEVEL_TERRAIN 400
-#define MAX_LEVEL_OBJECTS 32
-#define MAX_LEVEL_STEEL 32
-
-#define MAX_OBJ_DIM 64
-#define MAX_OBJ_AFRAMES 16
-
-#define OBJ_ANIM_NONE       0
-#define OBJ_ANIM_TRIGGERED  1
-#define OBJ_ANIM_CONTINUOUS 2
-#define OBJ_ANIM_ONCE       3
-
-typedef struct {
-    BYTE pixels[MAX_OBJ_AFRAMES][MAX_OBJ_DIM * MAX_OBJ_DIM];
-    int width, height;
-    int numFrames;
-    int animType;
-} ObjSpriteData;
-
-int levelLoad(int levelNumber, Level *level, LevelInfo *info, RGBQUAD *palette);
-ObjSpriteData *levelGetObjSprite(int objId);
+int levelLoad(int rating, int num, Level *lv);
+const char *levelRatingName(int rating);
 
 #endif /* LEVEL_H_INCLUDED */
