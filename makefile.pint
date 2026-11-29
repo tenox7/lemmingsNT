@@ -1,0 +1,37 @@
+# PINT 4.0 SDK build for ARM (Windows NT 4.0 on Raspberry Pi): nmake -f makefile.pint
+# docker run --rm -v msvc-arm32:/opt/msvc -v "$PWD":/src tenox7/pint40sdk nmake -f makefile.pint
+
+all: lemmings.exe
+
+lemmings.exe: main.obj game.obj menu.obj render.obj dat.obj level.obj sprite.obj sound.obj lemmings.res
+	link -nologo -subsystem:windows -out:lemmings.exe main.obj game.obj menu.obj render.obj dat.obj level.obj sprite.obj sound.obj lemmings.res kernel32.lib user32.lib gdi32.lib winmm.lib
+
+main.obj: main.c game.h render.h sprite.h sound.h menu.h
+	cl -nologo -c -O2 -MT -DWIN32 -D_ARM_=1 main.c
+
+game.obj: game.c game.h render.h level.h sprite.h sound.h dat.h resource.h
+	cl -nologo -c -O2 -MT -DWIN32 -D_ARM_=1 game.c
+
+menu.obj: menu.c menu.h game.h level.h sprite.h render.h sound.h
+	cl -nologo -c -O2 -MT -DWIN32 -D_ARM_=1 menu.c
+
+render.obj: render.c render.h
+	cl -nologo -c -O2 -MT -DWIN32 -D_ARM_=1 render.c
+
+dat.obj: dat.c dat.h resource.h
+	cl -nologo -c -O2 -MT -DWIN32 -D_ARM_=1 dat.c
+
+level.obj: level.c level.h dat.h resource.h
+	cl -nologo -c -O2 -MT -DWIN32 -D_ARM_=1 level.c
+
+sprite.obj: sprite.c sprite.h dat.h resource.h
+	cl -nologo -c -O2 -MT -DWIN32 -D_ARM_=1 sprite.c
+
+sound.obj: sound.c sound.h dat.h resource.h
+	cl -nologo -c -O2 -MT -DWIN32 -D_ARM_=1 sound.c
+
+lemmings.res: lemmings.rc resource.h
+	rc -r -DWIN32 lemmings.rc
+
+clean:
+	-del *.obj *.res lemmings.exe

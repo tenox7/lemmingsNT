@@ -39,6 +39,7 @@ To build, put the DOS Lemmings files in `data/`. `lemmings.rc` lists them.
 |---|---|
 | NT 4.0 SDK | `nmake` |
 | NT 3.1 SDK (x86, MIPS, Alpha) | `nmake -f makefile.nt31` |
+| [PINT 4.0](https://github.com/tenox7/PINT) SDK (ARM) | `docker run --rm -v msvc-arm32:/opt/msvc -v "$PWD":/src tenox7/pint40sdk nmake -f makefile.pint` |
 
 ## Prior Art
 
